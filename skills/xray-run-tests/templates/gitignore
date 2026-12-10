@@ -1,0 +1,9 @@
+node_modules/
+.env
+.xray-session/
+.xray-review.json
+.features-gen/
+reports/
+test-results/
+test-results-rerun/
+playwright-report/

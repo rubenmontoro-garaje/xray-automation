@@ -1,0 +1,12 @@
+{
+  "name": "qa-xray",
+  "private": true,
+  "scripts": {
+    "test": "bddgen && playwright test",
+    "test:rerun": "bddgen && node -e \"const fs=require('fs');fs.mkdirSync('test-results-rerun',{recursive:true});fs.copyFileSync('test-results/.last-run.json','test-results-rerun/.last-run.json')\" && playwright test --last-failed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "playwright-bdd": "^9.0.0"
+  }
+}

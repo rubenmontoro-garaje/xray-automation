@@ -1,0 +1,13 @@
+{
+  "name": "xray-automation",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Plugin para Claude y GitHub Copilot: test cases de Xray con Gherkin y Playwright.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "sync": "node tools/sync-scripts.mjs",
+    "test": "node --test test/",
+    "zip": "node tools/build-zip.mjs"
+  }
+}

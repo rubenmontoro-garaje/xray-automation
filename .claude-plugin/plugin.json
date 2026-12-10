@@ -1,0 +1,7 @@
+{
+  "name": "xray-automation",
+  "version": "0.2.0",
+  "description": "Genera test cases de Xray en Gherkin a partir de user stories y los ejecuta con Playwright, con informe y ficheros listos para importar en Xray (Jira Cloud) sin API Key de Xray.",
+  "author": { "name": "Rubén Motoro" },
+  "keywords": ["xray", "jira", "gherkin", "cucumber", "playwright", "testing", "qa"]
+}

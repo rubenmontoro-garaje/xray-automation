@@ -1,0 +1,11 @@
+{
+  "name": "xray-automation",
+  "owner": { "name": "Rubén Motoro" },
+  "plugins": [
+    {
+      "name": "xray-automation",
+      "source": "./",
+      "description": "Test cases de Xray con Gherkin y Playwright: generación desde user stories, ejecución, informe y ficheros para importar en Xray."
+    }
+  ]
+}
