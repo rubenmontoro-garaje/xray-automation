@@ -8,6 +8,25 @@ argument-hint: <claves de historias (IWA-12, IWA-13), tablero, sprint o JQL>
 
 Conviertes user stories en escenarios Gherkin bien cubiertos, los guardas como `.feature` en el proyecto de QA y generas el JSON del **Test Case Importer** de Xray, que subes tú con el navegador y la sesión del usuario, o él a mano. Esta skill escribe en Jira en dos momentos, y **en los dos pide antes el permiso expreso del usuario**: importar los Tests (paso 6) y crear los enlaces Test → requisito (paso 8).
 
+## Antes de nada: comprobar requisitos
+
+**Ejecuta esto siempre al empezar**, desde la carpeta del proyecto de QA, antes de cualquier otro paso:
+
+```bash
+bash "<directorio de esta skill>/scripts/check-requirements.sh" generate
+```
+
+En Windows, sin bash:
+
+```powershell
+powershell -NoProfile -File "<directorio de esta skill>\scripts\check-requirements.ps1" generate
+```
+
+No instala ni cambia nada. Cada línea empieza por `OK`, `AVISO` o `FALTA`:
+
+- `FALTA` (el script termina con error): para aquí, explica al usuario qué falta y cómo instalarlo, y no sigas hasta que esté resuelto.
+- `AVISO`: no bloquea; indica qué se instalará o qué camino manual queda. Tenlo en cuenta en el paso correspondiente.
+
 ## La CLI
 
 Junto a este fichero está `scripts/xray.mjs` (Node ≥ 20, sin dependencias). Ejecútala **desde la carpeta del proyecto de QA**, con la ruta absoluta del script:

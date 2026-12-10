@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copia lib/xray.mjs y lib/xray-ui.mjs a cada skill. Cada skill lleva su propia copia porque en Copilot
+// Copia los scripts de lib/ (CLI y comprobación de requisitos) a cada skill. Cada skill lleva su propia copia porque en Copilot
 // los scripts solo se pueden referenciar con rutas relativas al SKILL.md.
 // Con --check no escribe: termina con error si alguna copia difiere.
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
 let stale = 0;
 
-for (const name of ['xray.mjs', 'xray-ui.mjs']) {
+for (const name of ['xray.mjs', 'xray-ui.mjs', 'check-requirements.sh', 'check-requirements.ps1']) {
   const source = fs.readFileSync(path.join(root, 'lib', name));
   for (const skill of fs.readdirSync(path.join(root, 'skills'))) {
     const target = path.join(root, 'skills', skill, 'scripts', name);

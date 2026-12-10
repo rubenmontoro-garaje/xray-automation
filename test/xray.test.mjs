@@ -355,3 +355,35 @@ test('review-gate.ts calcula la misma huella que la CLI', async () => {
   const dir = project();
   assert.match(featuresHash(path.join(dir, 'features')), /^[0-9a-f]{64}$/);
 });
+
+test('check-requirements.sh: informa por skill y exige el nombre de la skill', () => {
+  const sh = path.join(root, 'lib/check-requirements.sh');
+  const dir = project();
+  const exec = (...a) => spawnSync('bash', [sh, ...a], { cwd: dir, encoding: 'utf8' });
+  assert.equal(exec().status, 2);
+  for (const skill of ['generate', 'run']) {
+    const r = exec(skill);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /^OK {5}Node\.js v\d+/m);
+    assert.match(r.stdout, /^OK {5}Proyecto de QA: xray\.config\.json/m);
+    assert.match(r.stdout, /^AVISO {2}@playwright\/test sin instalar/m);
+    assert.match(r.stdout, /RESULTADO: listo\n$/);
+    for (const line of r.stdout.trim().split('\n')) assert.match(line, /^(OK {5}|AVISO {2}|FALTA {2}|RESULTADO: )/);
+  }
+  assert.match(exec('run').stdout, /playwright-bdd sin instalar/);
+  assert.doesNotMatch(exec('generate').stdout, /playwright-bdd/);
+  // Sin Node en el PATH falta un requisito imprescindible.
+  const noNode = spawnSync('/bin/bash', [sh, 'generate'], { cwd: dir, encoding: 'utf8', env: { PATH: '/nonexistent', HOME: os.homedir() } });
+  assert.equal(noNode.status, 1);
+  assert.match(noNode.stdout, /^FALTA {2}Node\.js 20 o superior/m);
+  assert.match(noNode.stdout, /RESULTADO: faltan requisitos imprescindibles/);
+});
+
+test('check-requirements.ps1 comprueba lo mismo que el .sh', () => {
+  const lines = (f) => fs.readFileSync(path.join(root, 'lib', f), 'utf8');
+  const sh = lines('check-requirements.sh'); const ps = lines('check-requirements.ps1');
+  for (const text of ['Node.js 20 o superior', 'npm (viene con Node.js)', '@playwright/test instalado', 'playwright-bdd instalado', 'review-gate.ts presente', 'Chromium de Playwright sin instalar', 'Sin sesión de Jira guardada', 'RESULTADO: listo', 'RESULTADO: faltan requisitos imprescindibles']) {
+    assert.ok(sh.includes(text), `.sh: ${text}`);
+    assert.ok(ps.includes(text), `.ps1: ${text}`);
+  }
+});

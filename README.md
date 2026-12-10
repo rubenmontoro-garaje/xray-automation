@@ -25,7 +25,7 @@ El plugin **no necesita API Key de Xray**. Genera los ficheros que Xray sabe imp
 - **Opcional:** un MCP de Jira, o un token personal de Jira en `.env` (`JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`), para leer las historias del tablero, comprobar la importación y, si lo apruebas, crear los enlaces Test → tarjeta. El token lo crea cada persona en https://id.atlassian.com/manage-profile/security/api-tokens.
 - **En Jira** necesitas "Create Issues" en el proyecto y el permiso global "Make Bulk Changes" para usar el Test Case Importer.
 
-Requisito local: Node.js 20 o superior.
+Requisito local: Node.js 20 o superior. Cada skill empieza ejecutando `scripts/check-requirements.sh` (o `.ps1` en Windows), que comprueba Node, npm, las dependencias del proyecto de QA, el navegador y la sesión de Jira, sin instalar nada.
 
 ## Instalación
 

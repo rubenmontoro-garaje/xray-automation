@@ -8,6 +8,25 @@ argument-hint: <historias, features o tags a ejecutar (opcional)>
 
 Conviertes los `.feature` del proyecto de QA en tests reales de Playwright, los ejecutas, juzgas cada resultado y entregas un informe y los resultados en Xray. Solo escribes en Jira al final (crear la Test Execution e importar los resultados, paso 7), con el navegador y la sesión del usuario, y **siempre después de que lo apruebe**.
 
+## Antes de nada: comprobar requisitos
+
+**Ejecuta esto siempre al empezar**, desde la carpeta del proyecto de QA, antes de cualquier otro paso:
+
+```bash
+bash "<directorio de esta skill>/scripts/check-requirements.sh" run
+```
+
+En Windows, sin bash:
+
+```powershell
+powershell -NoProfile -File "<directorio de esta skill>\scripts\check-requirements.ps1" run
+```
+
+No instala ni cambia nada. Cada línea empieza por `OK`, `AVISO` o `FALTA`:
+
+- `FALTA` (el script termina con error): para aquí, explica al usuario qué falta y cómo instalarlo, y no sigas hasta que esté resuelto.
+- `AVISO`: no bloquea; indica qué se instalará o qué camino manual queda. Tenlo en cuenta en el paso correspondiente.
+
 ## La CLI
 
 Junto a este fichero está `scripts/xray.mjs` (Node ≥ 20, sin dependencias). Ejecútala **desde la carpeta del proyecto de QA**, con la ruta absoluta del script:
